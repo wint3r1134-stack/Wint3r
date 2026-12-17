@@ -1,9 +1,329 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Wint3r</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Portal of Heřduo | gov.herduo</title>
+  <style>
+    :root {
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --sky-light: #e0f2fe;
+      --navy: #0f172a;
+      --slate: #334155;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    /* Official Top Gov Banner */
+    .gov-banner {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      padding: 6px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gov-banner span strong { color: var(--sky); }
+
+    /* Navbar */
+    header {
+      background: var(--white);
+      border-bottom: 3px solid var(--sky);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+      color: var(--navy);
+    }
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--slate);
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--slate);
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: var(--sky-light);
+      color: var(--sky-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 60%, #38bdf8 100%);
+      color: var(--white);
+      padding: 3.5rem 5%;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero h2 { font-size: 2.3rem; margin-bottom: 0.8rem; }
+    .hero p { font-size: 1.05rem; opacity: 0.95; max-width: 600px; margin-bottom: 1.5rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+
+    /* Flag Card */
+    .flag-box {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 1.2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-align: center;
+    }
+    .flag-box svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .flag-caption { font-size: 0.8rem; margin-top: 8px; opacity: 0.9; }
+
+    /* Main Container */
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 5%; }
+
+    /* Quick Facts Grid */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .fact-card {
+      background: var(--white);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--sky);
+    }
+    .fact-card small { color: var(--slate); text-transform: uppercase; font-weight: 700; font-size: 0.75rem; }
+    .fact-card h3 { font-size: 1.35rem; margin-top: 4px; color: var(--navy); }
+
+    /* Tab Sections */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--sky-light);
+    }
+
+    /* Two-column layout for Culture & Tools */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .heritage-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .heritage-tags span {
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Currency Converter */
+    .converter input, .converter select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .result-box {
+      background: var(--sky-light);
+      color: var(--navy);
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    /* News & Services list */
+    .service-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .service-item:last-child { border-bottom: none; }
+    .service-item h4 { color: var(--sky-dark); margin-bottom: 4px; }
+
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 5%;
+      margin-top: 4rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero, .split-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello! My website is live.</h1>
-</body>
-</html>
+
+  <!-- Top Official Bar -->
+  <div class="gov-banner">
+    <span>🌐 Official Digital Portal of the Sovereign State of <strong>Heřduo</strong></span>
+    <span>Domain: <strong>gov.herduo</strong> | Capital: <strong>Astro</strong></span>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="brand">
+      <!-- Mini Emblem SVG -->
+      <svg width="42" height="42" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="#0284c7" stroke="#38bdf8" stroke-width="6"/>
+        <polygon points="50,15 60,40 86,40 65,56 73,82 50,66 27,82 35,56 14,40 40,40" fill="#ffffff"/>
+      </svg>
+      <div>
+        <h1>HEŘDUO</h1>
+        <p>United Eurasian Commonwealth · Astro</p>
+      </div>
+    </div>
+    <nav>
+      <button class="active" onclick="switchTab('overview', this)">Overview</button>
+      <button onclick="switchTab('services', this)">Citizen Services</button>
+      <button onclick="switchTab('news', this)">National News</button>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div>
+      <div class="badge">OFFICIAL STATE PORTAL</div>
+      <h2>Welcome to Heřduo</h2>
+      <p>
+        Bridging European heritage and East Asian innovation. From the neon-lit avenues of our capital <strong>Astro</strong> to our historic northern provinces, discover the culture, economy, and digital services of Heřduo.
+      </p>
+    </div>
+
+    <!-- Custom Sky Blue SVG Flag -->
+    <div class="flag-box">
+      <svg viewBox="0 0 300 180" xmlns="http://w3.org">
+        <!-- Sky Blue Background -->
+        <rect width="300" height="180" fill="#38bdf8"/>
+        <!-- European Cross & Asian Horizon Stripes -->
+        <rect x="0" y="75" width="300" height="30" fill="#ffffff"/>
+        <rect x="85" y="0" width="30" height="180" fill="#ffffff"/>
+        <rect x="0" y="83" width="300" height="14" fill="#0284c7"/>
+        <rect x="93" y="0" width="14" height="180" fill="#0284c7"/>
+        <!-- Astro North Star Emblem -->
+        <circle cx="100" cy="90" r="22" fill="#0f172a" stroke="#ffffff" stroke-width="3"/>
+        <polygon points="100,73 105,85 117,85 107,93 111,105 100,97 89,105 93,93 83,85 95,85" fill="#38bdf8"/>
+      </svg>
+      <div class="flag-caption">National Flag of Heřduo ("The Sky Banner")</div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Quick Facts -->
+    <div class="facts-grid">
+      <div class="fact-card">
+        <small>Capital City</small>
+        <h3>Astro</h3>
+      </div>
+      <div class="fact-card">
+        <small>Official Currency</small>
+        <h3>Sen (SEN / Ŧ)</h3>
+      </div>
+      <div class="fact-card">
+        <small>Cultural Roots</small>
+        <h3>Eurasian Union</h3>
+      </div>
+      <div class="fact-card">
+        <small>National Color</small>
+        <h3>Sky Blue (#38BDF8)</h3>
+      </div>
+    </div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <div id="overview" class="tab-content active">
+      <div class="split-grid">
+        <div class="card">
+          <h3 class="section-title">About Heřduo</h3>
+          <p>
+            Heřduo is a modern constitutional state shaped by a unique fusion of European traditions and East Asian dynamism. This blend is reflected in our architecture, bilingual street signs, rail networks, and even our national name.
+          </p>
+          <p style="margin-top: 10px;">
+            Our capital, <strong>Astro</strong>, serves as a global hub for high-speed transit, aerospace research, and international diplomacy.
+          </p>
+          <div class="heritage-tags">
+            <span>🇬🇧 UK</span>
+            <span>🇫🇷 France</span>
+            <span>🇩🇪 Germany</span>
+            <span>🇷🇺 Russia</span>
+            <span>🇨🇳 China</span>
+            <span>🇰🇷 Korea</span>
+            <span>🇯🇵 Japan</span>
+          </div>
+        </div>
+
+        <!-- Interactive Currency Converter -->
+        <div class="card converter">
+          <h3 class="section-title">Central Bank of Astro: Sen Converter</h3>
+          <label for="senAmount">Amount in <strong>Sen (SEN)</strong>:</label>
+          <input type="number" id="senAmount" value="100" oninput="convertSen()" />
+
+          <label for="targetCurr">Convert to:</label>
+          <select id="targetCurr" onchange="convertSen()">
+            <option value="0.85">USD ($ US Dollar)</option>
+            <option value="0.78">EUR (€ Euro)</option>
