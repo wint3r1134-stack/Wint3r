@@ -535,7 +535,7 @@
       min-height: 82px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 12px;
       border: 0;
       border-bottom: 1px solid var(--line);
       background: transparent;
@@ -544,62 +544,102 @@
       text-align: left;
     }
     .city-row:last-child { border-bottom: 0; }
-    .city-row strong { font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.04em; }
-    .city-row span {
+    .city-row strong { flex: 1; font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.04em; }
+    .city-capital {
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(223,255,0,.26);
+      color: #465100;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+    .city-open {
       width: 38px;
       height: 38px;
+      flex: 0 0 auto;
       display: grid;
       place-items: center;
       border: 1px solid var(--line);
       border-radius: 50%;
       transition: 0.2s;
     }
-    .city-row:hover span, .city-row.active span { background: var(--acid); transform: rotate(-20deg); }
+    .city-row:hover .city-open, .city-row.active .city-open { background: var(--acid); transform: rotate(-20deg); }
     .map-panel {
       position: relative;
       min-height: 620px;
       overflow: hidden;
-      background:
-        linear-gradient(rgba(11,13,18,.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(11,13,18,.05) 1px, transparent 1px),
-        #d8e7d2;
-      background-size: 44px 44px;
+      background: #fff;
     }
-    .map-panel::after {
-      content: "";
+    .map-artboard {
       position: absolute;
-      width: 520px;
-      height: 310px;
-      left: 50%;
-      top: 49%;
-      transform: translate(-50%, -50%) rotate(-8deg);
-      border-radius: 44% 56% 62% 38% / 48% 38% 62% 52%;
-      background: #92bde3;
-      box-shadow: inset 20px 20px 0 rgba(255,255,255,.12);
+      width: 100%;
+      aspect-ratio: 7030 / 3425;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .map-artboard img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
     .map-city {
       position: absolute;
-      z-index: 2;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      gap: 2px;
       border: 0;
-      background: transparent;
+      border-radius: 10px;
+      padding: 14px 6px 4px;
+      background: rgba(255,255,255,.9);
+      color: #122010;
+      box-shadow: 0 2px 8px rgba(0,0,0,.16);
       font-weight: 850;
-      font-size: 12px;
+      font-size: 10px;
+      line-height: 1.1;
       cursor: pointer;
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, 0);
+      white-space: nowrap;
+      transition: transform .18s ease, box-shadow .18s ease;
     }
     .map-city::before {
       content: "";
-      display: block;
-      width: 12px;
-      height: 12px;
-      margin: 0 auto 5px;
-      background: var(--ink);
-      border: 3px solid white;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: #244c1a;
+      border: 2px solid #fff;
       border-radius: 50%;
-      box-shadow: 0 2px 10px rgba(0,0,0,.22);
-      transition: 0.2s;
+      box-shadow: 0 1px 5px rgba(0,0,0,.3);
+      transform: translate(-50%, -50%);
+      transition: .18s ease;
+      pointer-events: none;
     }
-    .map-city.active::before { width: 20px; height: 20px; background: var(--orange); }
+    .map-city:hover { z-index: 3; transform: translate(-50%, 0) scale(1.08); }
+    .map-city.active::before { width: 16px; height: 16px; background: var(--orange); }
+    .map-city.capital {
+      z-index: 2;
+      background: #10140b;
+      color: #e6ff73;
+      box-shadow: 0 4px 14px rgba(0,0,0,.28);
+    }
+    .map-city.capital::before {
+      width: 19px;
+      height: 19px;
+      background: #dfff00;
+      border-color: #111;
+    }
+    .map-city small {
+      color: inherit;
+      font-size: 7px;
+      letter-spacing: .12em;
+    }
 
     .tools {
       background: var(--ink);
@@ -876,7 +916,17 @@
       .city-list { padding: 12px 20px; }
       .city-row { min-height: 68px; }
       .map-panel { min-height: 430px; }
-      .map-panel::after { width: 390px; height: 250px; }
+      .map-city:not(.active):not(.capital) {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        overflow: hidden;
+        background: transparent;
+        color: transparent;
+        box-shadow: none;
+        font-size: 0;
+      }
+      .map-city:not(.active):not(.capital)::before { width: 8px; height: 8px; }
       .convert-grid { grid-template-columns: 1fr; }
       .convert-grid .swap { width: 100%; height: 44px; }
       .tool-card { padding: 20px; min-height: 0; }
@@ -994,7 +1044,12 @@
           </div>
           <div class="city-list" id="city-list"></div>
         </div>
-        <div class="map-panel" id="map-panel" aria-label="Regional city map"></div>
+        <div class="map-panel" id="map-panel" role="group" aria-label="Herduo regional city map">
+          <div class="map-artboard">
+            <img src="assets/herduo-map.png" alt="Map of Herduo, with city markers for each region" />
+            <div class="map-markers" id="map-markers"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1070,18 +1125,18 @@
     };
 
     const cityPositions = {
-      "Norŧa": [[29,29],[41,22],[55,31],[64,23],[72,42]],
-      "Esta": [[74,27],[82,41],[68,49],[76,62],[61,68],[54,56]],
-      "Souta": [[28,66],[39,74],[67,77],[53,64],[43,55]],
-      "Wesŧa": [[22,45],[31,54],[39,63]],
-      "Cenŧre": [[50,42],[58,51],[43,48],[52,58]]
+      "Norŧa": [[35,31],[50,22],[64,30],[69,39],[43,50]],
+      "Esta": [[62,25],[73,42],[60,52],[68,63],[67,74],[53,43]],
+      "Souta": [[37,55],[43,76],[62,66],[70,78],[52,84]],
+      "Wesŧa": [[25,42],[38,53],[48,65]],
+      "Cenŧre": [[50,45],[70,55],[32,57],[56,74]]
     };
 
     let activeRegion = "Norŧa";
     let activeCity = regions.Norŧa[0];
 
     const cityList = document.querySelector("#city-list");
-    const mapPanel = document.querySelector("#map-panel");
+    const mapMarkers = document.querySelector("#map-markers");
 
     function renderRegion(region) {
       activeRegion = region;
@@ -1091,16 +1146,20 @@
       });
       cityList.innerHTML = regions[region].map((city, index) =>
         `<button class="city-row ${index === 0 ? "active" : ""}" data-city="${city}">
-          <strong>${city}</strong><span>↗</span>
+          <strong>${city}</strong>${city === "Astro" ? '<span class="city-capital">CAPITAL</span>' : ""}
+          <span class="city-open" aria-hidden="true">↗</span>
         </button>`
       ).join("");
       renderMap(region);
     }
 
     function renderMap(region) {
-      mapPanel.innerHTML = regions[region].map((city, index) => {
+      mapMarkers.innerHTML = regions[region].map((city, index) => {
         const [left, top] = cityPositions[region][index];
-        return `<button class="map-city ${index === 0 ? "active" : ""}" style="left:${left}%;top:${top}%" data-city="${city}">${city}</button>`;
+        const isCapital = city === "Astro";
+        return `<button class="map-city ${index === 0 ? "active" : ""} ${isCapital ? "capital" : ""}" style="left:${left}%;top:${top}%" data-city="${city}" aria-label="${city}${isCapital ? ", capital of Herduo" : ""}">
+          ${city}${isCapital ? "<small>CAPITAL</small>" : ""}
+        </button>`;
       }).join("");
     }
 
@@ -1117,7 +1176,7 @@
       const row = event.target.closest(".city-row");
       if (row) selectCity(row.dataset.city);
     });
-    mapPanel.addEventListener("click", event => {
+    document.querySelector("#map-panel").addEventListener("click", event => {
       const city = event.target.closest(".map-city");
       if (city) selectCity(city.dataset.city);
     });
