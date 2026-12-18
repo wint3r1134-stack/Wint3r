@@ -645,43 +645,144 @@
       outline: none;
     }
     .tool-card input:focus, .tool-card select:focus { border-color: var(--acid); }
-    .pass-form { display: grid; gap: 16px; }
-    .pass-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .pass-preview {
-      min-height: 210px;
-      margin-top: 22px;
-      border-radius: 16px;
-      padding: 22px;
-      background: linear-gradient(135deg, #dfff00 0%, #aeeef9 100%);
-      color: var(--ink);
-      position: relative;
-      overflow: hidden;
-    }
-    .pass-preview::after {
-      content: "HCO";
-      position: absolute;
-      right: -18px;
-      bottom: -38px;
-      font-size: 115px;
-      font-weight: 950;
-      opacity: 0.07;
-    }
-    .pass-head {
+    .signup-card {
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      font-size: 10px;
+      gap: 28px;
+      min-height: 430px;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(142,202,255,.2), transparent 48%),
+        linear-gradient(145deg, #1d222c, #11141b 70%);
+    }
+    .signup-card::after {
+      content: "H";
+      position: absolute;
+      right: -6px;
+      bottom: -68px;
+      z-index: -1;
+      color: rgba(255,255,255,.035);
+      font-size: 290px;
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: -.1em;
+    }
+    .signup-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #dfff00;
+      font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.1em;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
-    .pass-name {
-      margin-top: 58px;
-      font-size: clamp(26px, 3vw, 42px);
-      line-height: 1;
-      letter-spacing: -0.05em;
-      font-weight: 950;
+    .signup-kicker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #dfff00;
+      box-shadow: 0 0 12px rgba(223,255,0,.7);
     }
-    .pass-meta { display: flex; gap: 25px; margin-top: 12px; font-size: 12px; font-weight: 800; }
+    .signup-copy h3 {
+      max-width: 470px;
+      margin: 18px 0 12px;
+      color: #f4f3ed;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: .96;
+      letter-spacing: -.065em;
+    }
+    .signup-copy p {
+      max-width: 420px;
+      margin: 0;
+      color: #aeb1b8;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .glass-start {
+      --glass-width: 260px;
+      --glass-height: 75px;
+      position: relative;
+      isolation: isolate;
+      width: min(100%, var(--glass-width));
+      min-height: var(--glass-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 12px 0 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(255,255,255,.17), rgba(255,255,255,.035));
+      color: #f4f3ed;
+      box-shadow:
+        inset 2px 2px 1px rgba(255,255,255,.68),
+        inset -2px -2px 1px rgba(255,255,255,.24),
+        inset 0 0 14px rgba(255,255,255,.08),
+        0 10px 24px rgba(0,0,0,.32);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      cursor: pointer;
+      font-weight: 850;
+      transition: transform .24s ease, box-shadow .24s ease, background .24s ease;
+    }
+    .glass-start::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -2px;
+      border-radius: inherit;
+      background: linear-gradient(120deg, rgba(255,255,255,.44), transparent 34%, transparent 68%, rgba(142,202,255,.42));
+      opacity: .65;
+      filter: blur(8px);
+    }
+    .glass-start::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(100deg, transparent 10%, rgba(255,255,255,.11) 46%, transparent 72%);
+      pointer-events: none;
+    }
+    .glass-start:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(145deg, rgba(255,255,255,.23), rgba(255,255,255,.06));
+      box-shadow:
+        inset 2px 2px 1px rgba(255,255,255,.76),
+        inset -2px -2px 1px rgba(255,255,255,.3),
+        0 15px 34px rgba(0,0,0,.38),
+        0 0 30px rgba(142,202,255,.16);
+    }
+    .glass-start:active { transform: scale(.97); }
+    .glass-start:focus-visible { outline: 3px solid #dfff00; outline-offset: 4px; }
+    .glass-start-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.58);
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255,255,255,.34), rgba(255,255,255,.08));
+      box-shadow: inset 1px 1px 2px rgba(255,255,255,.68), 0 4px 12px rgba(0,0,0,.25);
+      transition: transform .24s ease, background .24s ease;
+    }
+    .glass-start:hover .glass-start-icon {
+      transform: rotate(45deg);
+      background: rgba(223,255,0,.22);
+    }
+    .glass-start-icon svg { width: 17px; height: 17px; fill: currentColor; }
+    .signup-footnote {
+      color: #898e98;
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
 
     .convert-grid { display: grid; grid-template-columns: 1fr 52px 1fr; align-items: end; gap: 10px; }
     .swap {
@@ -775,10 +876,11 @@
       .city-row { min-height: 68px; }
       .map-panel { min-height: 430px; }
       .map-panel::after { width: 390px; height: 250px; }
-      .pass-row, .convert-grid { grid-template-columns: 1fr; }
+      .convert-grid { grid-template-columns: 1fr; }
       .convert-grid .swap { width: 100%; height: 44px; }
       .tool-card { padding: 20px; min-height: 0; }
-      .pass-preview, .result { min-height: 200px; height: auto; }
+      .signup-card { min-height: 360px; }
+      .result { min-height: 200px; height: auto; }
       .share-actions { flex-direction: column; }
       .share-actions button { width: 100%; }
       footer { text-align: center; justify-content: center; }
@@ -898,32 +1000,21 @@
     <section class="tools" id="passport">
       <div class="tools-inner">
         <div class="kicker">Make it yours</div>
-        <h2>Come for the place.<em> Take the pass.</em></h2>
+        <h2>Come for the place.<em> Join Herduo.</em></h2>
         <div class="tool-grid">
-          <article class="tool-card">
-            <div class="pass-form">
-              <div>
-                <label for="pass-name">Your name</label>
-                <input id="pass-name" maxlength="28" value="Alex Morgan" />
-              </div>
-              <div class="pass-row">
-                <div>
-                  <label for="pass-region">Region</label>
-                  <select id="pass-region">
-                    <option>Norŧa</option><option>Esta</option><option>Souta</option><option>Wesŧa</option><option>Cenŧre</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="pass-city">Base city</label>
-                  <select id="pass-city"></select>
-                </div>
-              </div>
+          <article class="tool-card signup-card">
+            <div class="signup-copy">
+              <span class="signup-kicker">Your next chapter</span>
+              <h3>Find your place in Herduo.</h3>
+              <p>Join the community, save your place, and be part of what comes next.</p>
             </div>
-            <div class="pass-preview" id="pass-preview">
-              <div class="pass-head"><span>Herduo Visitor Pass</span><span id="pass-code">HCO-001</span></div>
-              <div class="pass-name" id="pass-name-display">Alex Morgan</div>
-              <div class="pass-meta"><span id="pass-region-display">Cenŧre</span><span id="pass-city-display">Astro</span></div>
-            </div>
+            <button class="glass-start" id="signup-cta" type="button">
+              <span>Sign up</span>
+              <span class="glass-start-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 11h11.17l-4.88-4.88L12.7 4.7 20 12l-7.3 7.3-1.41-1.42L16.17 13H5v-2z"/></svg>
+              </span>
+            </button>
+            <span class="signup-footnote">Free to join · Takes less than a minute</span>
           </article>
 
           <article class="tool-card">
@@ -990,8 +1081,6 @@
 
     const cityList = document.querySelector("#city-list");
     const mapPanel = document.querySelector("#map-panel");
-    const passRegion = document.querySelector("#pass-region");
-    const passCity = document.querySelector("#pass-city");
 
     function renderRegion(region) {
       activeRegion = region;
@@ -1005,7 +1094,6 @@
         </button>`
       ).join("");
       renderMap(region);
-      syncPassRegion(region);
     }
 
     function renderMap(region) {
@@ -1019,15 +1107,6 @@
       activeCity = city;
       document.querySelectorAll(".city-row").forEach(row => row.classList.toggle("active", row.dataset.city === city));
       document.querySelectorAll(".map-city").forEach(row => row.classList.toggle("active", row.dataset.city === city));
-      passCity.value = city;
-      updatePass();
-    }
-
-    function syncPassRegion(region) {
-      passRegion.value = region;
-      passCity.innerHTML = regions[region].map(city => `<option>${city}</option>`).join("");
-      passCity.value = regions[region][0];
-      updatePass();
     }
 
     document.querySelectorAll(".region-tab").forEach(tab => {
@@ -1041,25 +1120,6 @@
       const city = event.target.closest(".map-city");
       if (city) selectCity(city.dataset.city);
     });
-
-    passRegion.addEventListener("change", () => {
-      const region = passRegion.value;
-      passCity.innerHTML = regions[region].map(city => `<option>${city}</option>`).join("");
-      passCity.value = regions[region][0];
-      updatePass();
-    });
-    passCity.addEventListener("change", updatePass);
-
-    function updatePass() {
-      const nameInput = document.querySelector("#pass-name");
-      const name = nameInput.value.trim() || "Your Name";
-      document.querySelector("#pass-name-display").textContent = name;
-      document.querySelector("#pass-region-display").textContent = passRegion.value;
-      document.querySelector("#pass-city-display").textContent = passCity.value;
-      const code = [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 999;
-      document.querySelector("#pass-code").textContent = `HCO-${String(code).padStart(3, "0")}`;
-    }
-    document.querySelector("#pass-name").addEventListener("input", updatePass);
 
     // 1 HCO is presented as an illustrative 1:1 conversion unit for the launch experience.
     const rates = { USD: 1, EUR: 0.92, JPY: 156, GBP: 0.79 };
@@ -1108,7 +1168,6 @@
       document.body.classList.toggle("night-mode", pressed);
     });
 
-    syncPassRegion("Cenŧre");
     renderRegion("Norŧa");
     convert();
   </script>
@@ -1202,6 +1261,12 @@
     document.querySelector("#signup-tab").addEventListener("click", () => setAuthMode("signup"));
     authOpen.addEventListener("click", () => {
       showAuthMessage("");
+      setAuthMode("signin");
+      authDialog.showModal();
+    });
+    document.querySelector("#signup-cta").addEventListener("click", () => {
+      showAuthMessage("");
+      setAuthMode("signup");
       authDialog.showModal();
     });
     document.querySelector("#auth-close").addEventListener("click", () => authDialog.close());
