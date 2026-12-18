@@ -19,6 +19,25 @@
       --card: #fbfaf5;
       --radius: 24px;
     }
+    body.night-mode {
+      --paper: #0d1016;
+      --ink: #f4f3ed;
+      --card: #151820;
+      --line: rgba(244,243,237,.12);
+      --muted: #a7a9af;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    body.night-mode .nav,
+    body.night-mode .section { background: var(--paper); }
+    body.night-mode .nav-cta { background: var(--acid); color: var(--ink) !important; border-color: var(--acid); }
+    body.night-mode .brand-mark { background: var(--acid); color: var(--ink); }
+    body.night-mode .stats { background: var(--card); }
+    body.night-mode .region-layout { background: var(--card); }
+    body.night-mode .city-list { background: var(--card); }
+    body.night-mode .region-tab.active { background: var(--acid); color: var(--ink); }
+    body.night-mode footer { background: var(--paper); }
+    body.night-mode .hero-lede { color: #bfc1c6; }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -77,6 +96,68 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 750;
+    }
+    .liquid-toggle {
+      --complete: 0;
+      --track: #d4d8dc;
+      --liquid: #bfe8ff;
+      position: relative;
+      width: 76px;
+      height: 38px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(11,13,18,.12);
+      border-radius: 999px;
+      padding: 0;
+      background: var(--track);
+      cursor: pointer;
+      box-shadow:
+        inset 2px 2px 5px rgba(255,255,255,.9),
+        inset -3px -3px 7px rgba(74,82,94,.16),
+        0 5px 14px rgba(11,13,18,.08);
+      transition: background .25s ease, border-color .25s ease;
+      overflow: hidden;
+    }
+    .liquid-toggle::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 28%, rgba(255,255,255,.95) 0 12%, transparent 13%),
+        linear-gradient(135deg, #fdfefe 10%, var(--liquid) 78%);
+      box-shadow:
+        inset -3px -3px 7px rgba(69,112,145,.22),
+        inset 3px 3px 5px rgba(255,255,255,.9),
+        0 4px 9px rgba(11,13,18,.24);
+      transition: transform .42s cubic-bezier(.2,.9,.25,1.15), background .25s;
+    }
+    .liquid-toggle::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 10px rgba(255,255,255,.22);
+      pointer-events: none;
+    }
+    .liquid-toggle[data-pressed="true"] {
+      --track: #96bfe2;
+      --liquid: #dfff00;
+      border-color: rgba(223,255,0,.55);
+      background: var(--track);
+    }
+    .liquid-toggle[data-pressed="true"]::before {
+      transform: translateX(38px) rotate(180deg);
+    }
+    .liquid-toggle:active::before {
+      width: 34px;
+      border-radius: 18px;
+    }
+    .liquid-toggle:focus-visible {
+      outline: 3px solid rgba(53,123,173,.28);
+      outline-offset: 3px;
     }
     .nav-cta {
       border: 1px solid var(--ink);
@@ -609,6 +690,7 @@
     <div class="nav-links">
       <a href="#numbers">Numbers</a>
       <a href="#regions">Regions</a>
+      <button class="liquid-toggle" id="liquid-toggle" type="button" role="switch" aria-label="Toggle night mode" aria-checked="false" data-pressed="false"></button>
       <a class="nav-cta" href="#passport">Build your pass</a>
     </div>
   </nav>
@@ -883,6 +965,14 @@
         await navigator.clipboard?.writeText(location.href);
         document.querySelector("#share-button").textContent = "Link copied";
       }
+    });
+
+    const liquidToggle = document.querySelector("#liquid-toggle");
+    liquidToggle.addEventListener("click", () => {
+      const pressed = liquidToggle.dataset.pressed !== "true";
+      liquidToggle.dataset.pressed = String(pressed);
+      liquidToggle.setAttribute("aria-checked", String(pressed));
+      document.body.classList.toggle("night-mode", pressed);
     });
 
     syncPassRegion("Cenŧre");
