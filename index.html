@@ -3,320 +3,891 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HEŘDUO</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="description" content="Discover Herduo — 120 million people, 3.6 million square kilometres, and one of the world's most connected nations." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b0d12'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='28' font-weight='800' fill='%23dfff00'%3EH%3C/text%3E%3C/svg%3E" />
+  <title>Herduo — The New Generation</title>
   <style>
     :root {
-      --sky: #38bdf8;
-      --sky-glow: rgba(56, 189, 248, 0.35);
-      --cyan: #22d3ee;
-      --bg: #050914;
-      --card: rgba(15, 23, 42, 0.65);
-      --border: rgba(56, 189, 248, 0.2);
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --ink: #0b0d12;
+      --paper: #f4f3ed;
+      --acid: #dfff00;
+      --blue: #8ecaff;
+      --orange: #ff6b35;
+      --line: rgba(11, 13, 18, 0.14);
+      --muted: #696b70;
+      --card: #fbfaf5;
+      --radius: 24px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      margin: 0;
+      min-width: 320px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
-        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
     }
 
-    h1, h2, h3, .font-display { font-family: 'Space Grotesk', sans-serif; }
-
-    /* Floating Glass Navbar */
-    nav {
-      position: sticky;
-      top: 16px;
-      z-index: 100;
-      max-width: 1120px;
-      margin: 16px auto;
-      padding: 12px 24px;
-      background: rgba(10, 15, 30, 0.75);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
+    .nav {
+      height: 76px;
+      padding: 0 5vw;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 20;
     }
-
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: 1.5px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-size: 20px;
     }
-
-    .pulse-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--sky);
+    .brand-mark {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      box-shadow: 0 0 12px var(--sky);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.5; }
-    }
-
-    .nav-links { display: flex; gap: 8px; }
-    .nav-links button {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-weight: 500;
-      padding: 8px 16px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-    .nav-links button:hover, .nav-links button.active {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--sky);
-    }
-
-    /* Main Container */
-    .container { max-width: 1120px; margin: 2rem auto; padding: 0 20px; }
-
-    /* Hero Section */
-    .hero {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 2.5rem;
-      align-items: center;
-      padding: 2.5rem 0 3.5rem;
+      place-items: center;
+      background: var(--ink);
+      color: var(--acid);
+      font-size: 12px;
+      transform: rotate(-8deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .nav-cta {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: white !important;
+      border-radius: 999px;
+      padding: 11px 16px;
     }
 
-    .pill {
+    .ticker {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 24s linear infinite;
+    }
+    .ticker-track span { padding-right: 52px; white-space: nowrap; }
+    .ticker-track b { color: var(--acid); margin-right: 52px; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .hero {
+      min-height: 690px;
+      display: grid;
+      grid-template-columns: 58% 42%;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-copy {
+      padding: 82px 5vw 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line);
+    }
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid var(--border);
+      width: fit-content;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      color: var(--sky);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      margin-bottom: 1.2rem;
+      padding: 8px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 11px;
+      font-weight: 850;
     }
-
-    .hero h1 {
-      font-size: 3.4rem;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-      background: linear-gradient(to right, #ffffff, #7dd3fc, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .eyebrow i {
+      width: 8px;
+      height: 8px;
+      background: var(--acid);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(223, 255, 0, 0.28);
     }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.08rem;
-      line-height: 1.65;
-      margin-bottom: 1.8rem;
-      max-width: 540px;
+    h1 {
+      max-width: 870px;
+      margin: 30px 0 28px;
+      font-size: clamp(68px, 8.2vw, 132px);
+      line-height: 0.82;
+      letter-spacing: -0.085em;
+      font-weight: 950;
     }
-
-    .btn-glow {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #050914;
-      font-weight: 700;
-      padding: 12px 24px;
-      border: none;
-      border-radius: 12px;
+    h1 span {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -0.075em;
+    }
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-lede {
+      max-width: 430px;
+      margin: 0;
+      color: #45474c;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    .round-btn {
+      flex: 0 0 auto;
+      width: 112px;
+      height: 112px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--acid);
+      color: var(--ink);
+      font-weight: 900;
+      line-height: 1.05;
       cursor: pointer;
-      font-size: 0.95rem;
-      box-shadow: 0 0 25px var(--sky-glow);
-      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s, box-shadow 0.25s;
     }
-    .btn-glow:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 35px rgba(56, 189, 248, 0.6);
+    .round-btn:hover { transform: rotate(-7deg) scale(1.04); box-shadow: 0 18px 45px rgba(0,0,0,.18); }
+
+    .hero-visual {
+      position: relative;
+      min-height: 690px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 72% 25%, rgba(255,255,255,.9), transparent 10%),
+        linear-gradient(145deg, #bce0ff 0%, #75b8f4 48%, #3174bf 100%);
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      border: 1px solid rgba(255,255,255,.42);
+      border-radius: 50%;
+      right: -280px;
+      top: -260px;
+      box-shadow: 0 0 0 60px rgba(255,255,255,.06), 0 0 0 120px rgba(255,255,255,.04);
+    }
+    .flag {
+      position: absolute;
+      width: min(72%, 430px);
+      aspect-ratio: 5 / 3;
+      left: 50%;
+      top: 49%;
+      transform: translate(-50%, -50%) rotate(5deg);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #55b3ef;
+      box-shadow: 0 38px 70px rgba(24, 74, 123, 0.32);
+      border: 1px solid rgba(255,255,255,.7);
+    }
+    .flag .stripe-v {
+      position: absolute;
+      width: 17%;
+      height: 100%;
+      left: 29%;
+      background: white;
+    }
+    .flag .stripe-h {
+      position: absolute;
+      height: 17%;
+      width: 100%;
+      top: 41.5%;
+      background: white;
+    }
+    .flag .star {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      left: 23%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--ink);
+      clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 92%,50% 71%,21% 92%,32% 57%,2% 35%,39% 35%);
+    }
+    .visual-label {
+      position: absolute;
+      left: 28px;
+      bottom: 26px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.76);
+      backdrop-filter: blur(10px);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    /* Animated Flag Showcase */
-    .flag-stage {
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
       background: var(--card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 1.8rem;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      transition: transform 0.3s ease;
     }
-    .flag-stage:hover { transform: translateY(-5px); }
-    .flag-stage svg {
-      width: 100%;
-      border-radius: 12px;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
+    .stat {
+      min-height: 178px;
+      padding: 32px 3.5vw;
+      border-right: 1px solid var(--line);
     }
-    .flag-meta {
+    .stat:last-child { border-right: 0; }
+    .stat small {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 10px;
+      font-weight: 850;
+    }
+    .stat strong {
+      display: block;
+      font-size: clamp(28px, 3.2vw, 48px);
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+    .stat em { display: block; margin-top: 8px; color: #6b6d72; font-size: 13px; font-style: normal; }
+
+    .section {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 110px 5vw;
+    }
+    .section-head {
       display: flex;
       justify-content: space-between;
-      margin-top: 14px;
-      font-size: 0.82rem;
+      align-items: flex-end;
+      margin-bottom: 44px;
+    }
+    .kicker {
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 850;
+      margin-bottom: 12px;
     }
+    h2 {
+      margin: 0;
+      max-width: 700px;
+      font-size: clamp(48px, 6vw, 82px);
+      line-height: 0.92;
+      letter-spacing: -0.065em;
+    }
+    h2 em { font-family: Georgia, serif; font-weight: 500; }
 
-    /* Bento Grid */
-    .bento-grid {
+    .region-layout {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1.25rem;
-    }
-
-    .bento-card {
+      grid-template-columns: 1fr 1.22fr;
+      min-height: 620px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
       background: var(--card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.6rem;
-      transition: border-color 0.25s, transform 0.25s;
     }
-    .bento-card:hover {
-      border-color: rgba(56, 189, 248, 0.55);
-      transform: translateY(-3px);
+    .region-panel {
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
     }
-
-    .col-3 { grid-column: span 3; }
-    .col-4 { grid-column: span 4; }
-    .col-6 { grid-column: span 6; }
-    .col-8 { grid-column: span 8; }
-    .col-12 { grid-column: span 12; }
-
-    .stat-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
-    .stat-val { font-size: 1.7rem; font-weight: 700; margin-top: 6px; color: var(--text); }
-    .stat-sub { font-size: 0.8rem; color: var(--sky); margin-top: 4px; }
-
-    /* Heritage Chips */
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
-    .chip {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 500;
+    .region-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--line);
     }
+    .region-tab {
+      min-height: 66px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      transition: 0.2s;
+    }
+    .region-tab:last-child { border-right: 0; }
+    .region-tab.active { background: var(--ink); color: white; }
+    .city-list { padding: 20px 30px 28px; flex: 1; }
+    .city-row {
+      width: 100%;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+    .city-row:last-child { border-bottom: 0; }
+    .city-row strong { font-size: clamp(22px, 2vw, 32px); letter-spacing: -0.04em; }
+    .city-row span {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .city-row:hover span, .city-row.active span { background: var(--acid); transform: rotate(-20deg); }
+    .map-panel {
+      position: relative;
+      min-height: 620px;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(11,13,18,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11,13,18,.05) 1px, transparent 1px),
+        #d8e7d2;
+      background-size: 44px 44px;
+    }
+    .map-panel::after {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 310px;
+      left: 50%;
+      top: 49%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      border-radius: 44% 56% 62% 38% / 48% 38% 62% 52%;
+      background: #92bde3;
+      box-shadow: inset 20px 20px 0 rgba(255,255,255,.12);
+    }
+    .map-city {
+      position: absolute;
+      z-index: 2;
+      border: 0;
+      background: transparent;
+      font-weight: 850;
+      font-size: 12px;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+    }
+    .map-city::before {
+      content: "";
+      display: block;
+      width: 12px;
+      height: 12px;
+      margin: 0 auto 5px;
+      background: var(--ink);
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 10px rgba(0,0,0,.22);
+      transition: 0.2s;
+    }
+    .map-city.active::before { width: 20px; height: 20px; background: var(--orange); }
 
-    /* Interactive Citizen ID Card */
-    .id-preview {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(56, 189, 248, 0.5);
+    .tools {
+      background: var(--ink);
+      color: white;
+    }
+    .tools-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 110px 5vw;
+    }
+    .tools .kicker { color: #9a9da4; }
+    .tools h2 { color: white; }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 44px;
+    }
+    .tool-card {
+      min-height: 430px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      background: #151820;
+      padding: 32px;
+    }
+    .tool-card label {
+      display: block;
+      color: #aeb1b8;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+    .tool-card input, .tool-card select {
+      width: 100%;
+      height: 58px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 12px;
+      background: #0d1016;
+      color: white;
+      padding: 0 16px;
+      outline: none;
+    }
+    .tool-card input:focus, .tool-card select:focus { border-color: var(--acid); }
+    .pass-form { display: grid; gap: 16px; }
+    .pass-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pass-preview {
+      min-height: 210px;
+      margin-top: 22px;
       border-radius: 16px;
-      padding: 1.2rem;
-      margin-top: 1rem;
+      padding: 22px;
+      background: linear-gradient(135deg, #dfff00 0%, #aeeef9 100%);
+      color: var(--ink);
       position: relative;
       overflow: hidden;
     }
-    .id-header { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--sky); letter-spacing: 1px; margin-bottom: 10px; }
-    .id-name { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.5px; }
-    .id-details { display: flex; justify-content: space-between; margin-top: 12px; font-size: 0.8rem; color: var(--muted); }
-
-    /* Inputs */
-    input, select {
-      width: 100%;
-      background: rgba(5, 9, 20, 0.8);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-top: 8px;
-      font-size: 0.95rem;
-      outline: none;
+    .pass-preview::after {
+      content: "HCO";
+      position: absolute;
+      right: -18px;
+      bottom: -38px;
+      font-size: 115px;
+      font-weight: 950;
+      opacity: 0.07;
     }
-    input:focus, select:focus { border-color: var(--sky); }
+    .pass-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .pass-name {
+      margin-top: 58px;
+      font-size: clamp(26px, 3vw, 42px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      font-weight: 950;
+    }
+    .pass-meta { display: flex; gap: 25px; margin-top: 12px; font-size: 12px; font-weight: 800; }
 
-    .conv-output {
-      margin-top: 12px;
-      padding: 12px;
-      background: rgba(56, 189, 248, 0.12);
-      border-radius: 10px;
+    .convert-grid { display: grid; grid-template-columns: 1fr 52px 1fr; align-items: end; gap: 10px; }
+    .swap {
+      width: 52px;
+      height: 58px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 12px;
+      background: #0d1016;
+      color: white;
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .result {
+      height: 210px;
+      margin-top: 22px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #f1eee4;
+      color: var(--ink);
       text-align: center;
-      font-weight: 700;
-      color: var(--sky);
-      font-size: 1.1rem;
     }
+    .result small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+    .result strong { margin-top: 8px; font-size: clamp(38px, 5vw, 64px); letter-spacing: -0.06em; }
+
+    .share {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 90px 5vw 110px;
+      text-align: center;
+    }
+    .share h2 { max-width: 900px; margin: 0 auto 24px; }
+    .share p { max-width: 580px; margin: 0 auto 30px; color: var(--muted); line-height: 1.6; }
+    .share-actions { display: flex; justify-content: center; gap: 10px; }
+    .share-actions button {
+      height: 52px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      cursor: pointer;
+      font-weight: 850;
+    }
+    .share-actions button.secondary { background: transparent; color: var(--ink); }
 
     footer {
-      text-align: center;
+      min-height: 90px;
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
       color: var(--muted);
-      font-size: 0.85rem;
-      padding: 3rem 0 2rem;
+      font-size: 12px;
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 980px) {
+      .nav-links a:not(.nav-cta) { display: none; }
       .hero { grid-template-columns: 1fr; }
-      .col-3, .col-4, .col-6, .col-8 { grid-column: span 12; }
-      .hero h1 { font-size: 2.5rem; }
-      nav { border-radius: 20px; flex-direction: column; gap: 10px; }
+      .hero-copy { min-height: 560px; border-right: 0; }
+      .hero-visual { min-height: 480px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .region-layout { grid-template-columns: 1fr; }
+      .region-panel { border-right: 0; border-bottom: 1px solid var(--line); }
+      .tool-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .nav { height: 68px; }
+      .nav-cta { padding: 9px 12px; }
+      .hero-copy { min-height: 520px; padding-top: 54px; }
+      h1 { font-size: 58px; }
+      .hero-bottom { align-items: flex-start; }
+      .hero-lede { font-size: 15px; }
+      .round-btn { width: 86px; height: 86px; font-size: 12px; }
+      .hero-visual { min-height: 390px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 145px; padding: 24px 20px; }
+      .stat strong { font-size: 28px; }
+      .section, .tools-inner { padding-top: 78px; padding-bottom: 78px; }
+      .section-head { align-items: flex-start; }
+      h2 { font-size: 46px; }
+      .region-tabs { grid-template-columns: repeat(5, minmax(54px, 1fr)); overflow-x: auto; }
+      .region-tab { min-height: 58px; }
+      .city-list { padding: 12px 20px; }
+      .city-row { min-height: 68px; }
+      .map-panel { min-height: 430px; }
+      .map-panel::after { width: 390px; height: 250px; }
+      .pass-row, .convert-grid { grid-template-columns: 1fr; }
+      .convert-grid .swap { width: 100%; height: 44px; }
+      .tool-card { padding: 20px; min-height: 0; }
+      .pass-preview, .result { min-height: 200px; height: auto; }
+      .share-actions { flex-direction: column; }
+      .share-actions button { width: 100%; }
+      footer { text-align: center; justify-content: center; }
+      footer span:last-child { display: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Floating Glass Navbar -->
-  <nav>
-    <div class="logo font-display">
-      <div class="pulse-dot"></div>
-      <span>HEŘDUO // GOV</span>
-    </div>
+  <div class="grain"></div>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#" aria-label="Herduo home" style="color:inherit;text-decoration:none">
+      <span class="brand-mark">H</span>
+      HERDUO
+    </a>
     <div class="nav-links">
-      <button class="active" onclick="scrollToSection('stats')">Overview</button>
-      <button onclick="scrollToSection('tools')">Citizen ID & Sen</button>
-      <button onclick="scrollToSection('districts')">Astro Districts</button>
+      <a href="#numbers">Numbers</a>
+      <a href="#regions">Regions</a>
+      <a class="nav-cta" href="#passport">Build your pass</a>
     </div>
   </nav>
 
-  <div class="container">
-    <!-- Hero -->
+  <div class="ticker" aria-label="Country highlights">
+    <div class="ticker-track">
+      <span><b>•</b> 120 million people</span>
+      <span><b>•</b> 64 median age</span>
+      <span><b>•</b> 56 airports</span>
+      <span><b>•</b> 51,000 km of rail</span>
+      <span><b>•</b> 1.5% unemployment</span>
+      <span aria-hidden="true"><b>•</b> 120 million people</span>
+      <span aria-hidden="true"><b>•</b> 64 median age</span>
+      <span aria-hidden="true"><b>•</b> 56 airports</span>
+      <span aria-hidden="true"><b>•</b> 51,000 km of rail</span>
+      <span aria-hidden="true"><b>•</b> 1.5% unemployment</span>
+    </div>
+  </div>
+
+  <main>
     <section class="hero">
-      <div>
-        <div class="pill">✦ SOVEREIGN EURASIAN FEDERATION</div>
-        <h1>The Future Rises in Sky Blue.</h1>
-        <p>
-          Welcome to <strong>Heřduo</strong>—where European architectural grandeur meets East Asian hyper-tech. Governed from the neon-lit skyline of <strong>Astro</strong> and powered by the <strong>Sen (SEN)</strong>.
-        </p>
-        <button class="btn-glow" onclick="scrollToSection('tools')">Generate Citizen Pass →</button>
+      <div class="hero-copy">
+        <div>
+          <div class="eyebrow"><i></i> The next destination</div>
+          <h1>Meet <span>Herduo.</span></h1>
+        </div>
+        <div class="hero-bottom">
+          <p class="hero-lede">A new generation of nation: 120 million people, 3.6 million square kilometres of possibility, and a culture moving at the speed of now.</p>
+          <button class="round-btn" onclick="document.querySelector('#passport').scrollIntoView()">Build<br />a pass ↗</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Herduo official flag">
+        <div class="flag">
+          <div class="stripe-v"></div>
+          <div class="stripe-h"></div>
+          <div class="star"></div>
+        </div>
+        <div class="visual-label">Official ensign · HCO</div>
+      </div>
+    </section>
+
+    <section class="stats" id="numbers" aria-label="Key statistics">
+      <article class="stat"><small>Population</small><strong>120M</strong><em>People call it home</em></article>
+      <article class="stat"><small>GDP per person</small><strong>$100K</strong><em>2026 estimate</em></article>
+      <article class="stat"><small>Total economy</small><strong>$1.2T</strong><em>HCO economic zone</em></article>
+      <article class="stat"><small>Unemployment</small><strong>1.5%</strong><em>Remarkably low</em></article>
+    </section>
+
+    <section class="section" id="regions">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Choose a direction</div>
+          <h2>Five regions.<em> One story.</em></h2>
+        </div>
       </div>
 
-      <!-- Glowing Flag Card -->
-      <div class="flag-stage">
-        <svg viewBox="0 0 300 180" xmlns="http://w3.org">
-          <defs>
-            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#0284c7"/>
-            </linearGradient>
-          </defs>
-          <rect width="300" height="180" fill="url(#skyGrad)"/>
-          <rect x="0" y="76" width="300" height="28" fill="#ffffff" opacity="0.95"/>
-          <rect x="86" y="0" width="28" height="180" fill="#ffffff" opacity="0.95"/>
-          <rect x="0" y="84" width="300" height="12" fill="#0f172a"/>
-          <rect x="94" y="0" width="12" height="180" fill="#0f172a"/>
-          <circle cx="100" cy="90" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-          <polygon points="100,71 105,84 119,84 108,92 112,106 100,98 88,106 92,92 81,84 95,84" fill="#38bdf8"/>
-        </svg>
-        <div class="flag-meta">
-          <span>OFFICIAL ENSIGN</span>
+      <div class="region-layout">
+        <div class="region-panel">
+          <div class="region-tabs" role="tablist">
+            <button class="region-tab active" data-region="Norŧa" role="tab">Norŧa</button>
+            <button class="region-tab" data-region="Esta" role="tab">Esta</button>
+            <button class="region-tab" data-region="Souta" role="tab">Souta</button>
+            <button class="region-tab" data-region="Wesŧa" role="tab">Wesŧa</button>
+            <button class="region-tab" data-region="Cenŧre" role="tab">Cenŧre</button>
+          </div>
+          <div class="city-list" id="city-list"></div>
+        </div>
+        <div class="map-panel" id="map-panel" aria-label="Regional city map"></div>
+      </div>
+    </section>
+
+    <section class="tools" id="passport">
+      <div class="tools-inner">
+        <div class="kicker">Make it yours</div>
+        <h2>Come for the place.<em> Take the pass.</em></h2>
+        <div class="tool-grid">
+          <article class="tool-card">
+            <div class="pass-form">
+              <div>
+                <label for="pass-name">Your name</label>
+                <input id="pass-name" maxlength="28" value="Alex Morgan" />
+              </div>
+              <div class="pass-row">
+                <div>
+                  <label for="pass-region">Region</label>
+                  <select id="pass-region">
+                    <option>Norŧa</option><option>Esta</option><option>Souta</option><option>Wesŧa</option><option>Cenŧre</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="pass-city">Base city</label>
+                  <select id="pass-city"></select>
+                </div>
+              </div>
+            </div>
+            <div class="pass-preview" id="pass-preview">
+              <div class="pass-head"><span>Herduo Visitor Pass</span><span id="pass-code">HCO-001</span></div>
+              <div class="pass-name" id="pass-name-display">Alex Morgan</div>
+              <div class="pass-meta"><span id="pass-region-display">Cenŧre</span><span id="pass-city-display">Astro</span></div>
+            </div>
+          </article>
+
+          <article class="tool-card">
+            <div class="convert-grid">
+              <div>
+                <label for="amount">Amount</label>
+                <input id="amount" type="number" min="0" value="100" />
+              </div>
+              <button class="swap" id="swap" aria-label="Swap currencies">⇄</button>
+              <div>
+                <label for="currency">Convert to</label>
+                <select id="currency">
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="JPY">JPY</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </div>
+            </div>
+            <div class="result">
+              <small id="conversion-label">100 HCO equals</small>
+              <strong id="conversion-result">$100.00</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="share">
+      <div class="kicker">Send it somewhere</div>
+      <h2>The map gets bigger when you <em>share it.</em></h2>
+      <p>Herduo is a place worth talking about. Send the official city guide to someone who should see it.</p>
+      <div class="share-actions">
+        <button id="share-button">Share Herduo ↗</button>
+        <button class="secondary" id="copy-button">Copy link</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Republic of Herduo</span>
+    <span>Population · Economy · Connection</span>
+  </footer>
+
+  <script>
+    const regions = {
+      "Norŧa": ["St.peleᶌrik", "Morcoɍta", "ᶌeɍŧa", "denŧa", "Peɍostök"],
+      "Esta": ["Shenghuo", "Xionghe", "Shilan", "Shihwo", "Shika", "Mokoro"],
+      "Souta": ["Louden", "Mentre", "Aeɍobeɍvostok", "laquito", "Fonde"],
+      "Wesŧa": ["Weliostin", "Veɍasŧa", "Berost"],
+      "Cenŧre": ["Astro", "ᶌoɍossŧakint", "Kinto", "Meŧalis"]
+    };
+
+    const cityPositions = {
+      "Norŧa": [[29,29],[41,22],[55,31],[64,23],[72,42]],
+      "Esta": [[74,27],[82,41],[68,49],[76,62],[61,68],[54,56]],
+      "Souta": [[28,66],[39,74],[67,77],[53,64],[43,55]],
+      "Wesŧa": [[22,45],[31,54],[39,63]],
+      "Cenŧre": [[50,42],[58,51],[43,48],[52,58]]
+    };
+
+    let activeRegion = "Norŧa";
+    let activeCity = regions.Norŧa[0];
+
+    const cityList = document.querySelector("#city-list");
+    const mapPanel = document.querySelector("#map-panel");
+    const passRegion = document.querySelector("#pass-region");
+    const passCity = document.querySelector("#pass-city");
+
+    function renderRegion(region) {
+      activeRegion = region;
+      activeCity = regions[region][0];
+      document.querySelectorAll(".region-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.region === region);
+      });
+      cityList.innerHTML = regions[region].map((city, index) =>
+        `<button class="city-row ${index === 0 ? "active" : ""}" data-city="${city}">
+          <strong>${city}</strong><span>↗</span>
+        </button>`
+      ).join("");
+      renderMap(region);
+      syncPassRegion(region);
+    }
+
+    function renderMap(region) {
+      mapPanel.innerHTML = regions[region].map((city, index) => {
+        const [left, top] = cityPositions[region][index];
+        return `<button class="map-city ${index === 0 ? "active" : ""}" style="left:${left}%;top:${top}%" data-city="${city}">${city}</button>`;
+      }).join("");
+    }
+
+    function selectCity(city) {
+      activeCity = city;
+      document.querySelectorAll(".city-row").forEach(row => row.classList.toggle("active", row.dataset.city === city));
+      document.querySelectorAll(".map-city").forEach(row => row.classList.toggle("active", row.dataset.city === city));
+      passCity.value = city;
+      updatePass();
+    }
+
+    function syncPassRegion(region) {
+      passRegion.value = region;
+      passCity.innerHTML = regions[region].map(city => `<option>${city}</option>`).join("");
+      passCity.value = regions[region][0];
+      updatePass();
+    }
+
+    document.querySelectorAll(".region-tab").forEach(tab => {
+      tab.addEventListener("click", () => renderRegion(tab.dataset.region));
+    });
+    cityList.addEventListener("click", event => {
+      const row = event.target.closest(".city-row");
+      if (row) selectCity(row.dataset.city);
+    });
+    mapPanel.addEventListener("click", event => {
+      const city = event.target.closest(".map-city");
+      if (city) selectCity(city.dataset.city);
+    });
+
+    passRegion.addEventListener("change", () => {
+      const region = passRegion.value;
+      passCity.innerHTML = regions[region].map(city => `<option>${city}</option>`).join("");
+      passCity.value = regions[region][0];
+      updatePass();
+    });
+    passCity.addEventListener("change", updatePass);
+
+    function updatePass() {
+      const nameInput = document.querySelector("#pass-name");
+      const name = nameInput.value.trim() || "Your Name";
+      document.querySelector("#pass-name-display").textContent = name;
+      document.querySelector("#pass-region-display").textContent = passRegion.value;
+      document.querySelector("#pass-city-display").textContent = passCity.value;
+      const code = [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 999;
+      document.querySelector("#pass-code").textContent = `HCO-${String(code).padStart(3, "0")}`;
+    }
+    document.querySelector("#pass-name").addEventListener("input", updatePass);
+
+    // 1 HCO is presented as an illustrative 1:1 conversion unit for the launch experience.
+    const rates = { USD: 1, EUR: 0.92, JPY: 156, GBP: 0.79 };
+    let reversed = false;
+    function convert() {
+      const amount = Math.max(0, Number(document.querySelector("#amount").value) || 0);
+      const currency = document.querySelector("#currency").value;
+      const result = reversed ? amount / rates[currency] : amount * rates[currency];
+      const labelAmount = `${amount.toLocaleString()} ${reversed ? currency : "HCO"}`;
+      document.querySelector("#conversion-label").textContent = `${labelAmount} equals`;
+      document.querySelector("#conversion-result").textContent =
+        `${reversed ? "HCO " : ""}${result.toLocaleString(undefined, { maximumFractionDigits: 2, minimumFractionDigits: reversed ? 2 : 0 })}${reversed ? "" : " " + currency}`;
+    }
+    document.querySelector("#amount").addEventListener("input", convert);
+    document.querySelector("#currency").addEventListener("change", convert);
+    document.querySelector("#swap").addEventListener("click", () => {
+      reversed = !reversed;
+      document.querySelector("#swap").textContent = reversed ? "⇆" : "⇄";
+      convert();
+    });
+
+    document.querySelector("#copy-button").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        const button = document.querySelector("#copy-button");
+        button.textContent = "Copied";
+        setTimeout(() => button.textContent = "Copy link", 1600);
+      } catch (_) {
+        document.querySelector("#copy-button").textContent = "Link ready";
+      }
+    });
+    document.querySelector("#share-button").addEventListener("click", async () => {
+      const data = { title: "Meet Herduo", text: "Five regions. 120 million people. One new destination.", url: location.href };
+      if (navigator.share) await navigator.share(data);
+      else {
+        await navigator.clipboard?.writeText(location.href);
+        document.querySelector("#share-button").textContent = "Link copied";
+      }
+    });
+
+    syncPassRegion("Cenŧre");
+    renderRegion("Norŧa");
+    convert();
+  </script>
+</body>
+</html>
