@@ -97,6 +97,82 @@
       font-size: 14px;
       font-weight: 750;
     }
+    .nav-auth {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 15px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    body.night-mode .nav-auth { border-color: var(--line); color: var(--ink); }
+    .auth-dialog {
+      width: min(440px, calc(100% - 32px));
+      max-width: none;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 24px;
+      padding: 30px;
+      background: #11151d;
+      color: #f4f3ed;
+      box-shadow: 0 28px 90px rgba(0,0,0,.4);
+    }
+    .auth-dialog::backdrop { background: rgba(5,8,13,.68); backdrop-filter: blur(7px); }
+    .auth-dialog h2 { font-size: 36px; margin: 0 0 8px; }
+    .auth-subtitle { margin: 0 0 24px; color: #a7a9af; font-size: 14px; line-height: 1.5; }
+    .auth-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 22px; padding: 4px; background: #080b10; border-radius: 12px; }
+    .auth-tab {
+      min-height: 40px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #a7a9af;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .auth-tab.active { background: #252a34; color: white; }
+    .auth-form { display: grid; gap: 15px; }
+    .auth-form label { display: grid; gap: 8px; color: #c6c8ce; font-size: 12px; font-weight: 800; }
+    .auth-form input {
+      width: 100%;
+      height: 48px;
+      margin: 0;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 10px;
+      background: #090c12;
+      color: white;
+      padding: 0 13px;
+    }
+    .auth-submit, .auth-signout {
+      min-height: 48px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--acid);
+      color: #0b0d12;
+      cursor: pointer;
+      font-weight: 900;
+    }
+    .auth-submit:disabled { opacity: .65; cursor: wait; }
+    .auth-message { min-height: 20px; margin: 16px 0 0; color: #dfff00; font-size: 13px; line-height: 1.5; }
+    .auth-message.error { color: #ff9a87; }
+    .auth-account { display: grid; gap: 16px; }
+    .auth-account-email { color: #dfff00; overflow-wrap: anywhere; }
+    .auth-signout { background: transparent; border: 1px solid rgba(255,255,255,.2); color: white; }
+    .auth-hidden { display: none !important; }
     .liquid-toggle {
       --complete: 0;
       --track: #d4d8dc;
@@ -650,7 +726,8 @@
     }
     @media (max-width: 620px) {
       .nav { height: 68px; }
-      .nav-cta { padding: 9px 12px; }
+      .nav-links { gap: 10px; }
+      .nav-cta { display: none; }
       .hero-copy { min-height: 520px; padding-top: 54px; }
       h1 { font-size: 58px; }
       .hero-bottom { align-items: flex-start; }
@@ -691,9 +768,36 @@
       <a href="#numbers">Numbers</a>
       <a href="#regions">Regions</a>
       <button class="liquid-toggle" id="liquid-toggle" type="button" role="switch" aria-label="Toggle night mode" aria-checked="false" data-pressed="false"></button>
+      <button class="nav-auth" id="auth-open" type="button">Sign in</button>
       <a class="nav-cta" href="#passport">Build your pass</a>
     </div>
   </nav>
+
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <button class="auth-close" id="auth-close" type="button" aria-label="Close sign-in dialog">×</button>
+    <h2 id="auth-title">Welcome back.</h2>
+    <p class="auth-subtitle" id="auth-subtitle">Sign in or create your Herduo account.</p>
+    <div id="auth-form-area">
+      <div class="auth-tabs" role="tablist" aria-label="Account action">
+        <button class="auth-tab active" id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false">Sign up</button>
+      </div>
+      <form class="auth-form" id="auth-form">
+        <label>Email address
+          <input id="auth-email" name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>Password
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" required />
+        </label>
+        <button class="auth-submit" id="auth-submit" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div class="auth-account auth-hidden" id="auth-account">
+      <span class="auth-account-email" id="auth-account-email"></span>
+      <button class="auth-signout" id="auth-signout" type="button">Sign out</button>
+    </div>
+    <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+  </dialog>
 
   <div class="ticker" aria-label="Country highlights">
     <div class="ticker-track">
@@ -978,6 +1082,146 @@
     syncPassRegion("Cenŧre");
     renderRegion("Norŧa");
     convert();
+  </script>
+  <script type="module">
+    async function initializeAuth() {
+      let createClient;
+      try {
+        ({ createClient } = await import("https://esm.sh/@supabase/supabase-js@2"));
+      } catch (error) {
+        const dialog = document.querySelector("#auth-dialog");
+        document.querySelector("#auth-open").addEventListener("click", () => {
+          dialog.showModal();
+          document.querySelector("#auth-message").textContent =
+            "Could not load sign-in. Check your connection and refresh the page.";
+          document.querySelector("#auth-message").classList.add("error");
+        });
+        console.error("Could not load Supabase authentication client.", error);
+        return;
+      }
+
+    const supabase = createClient(
+      "https://uxkgatfkdxwywidpxkxf.supabase.co",
+      "sb_publishable_ZezUs6Sf9Kn3RgcDj3jjeA_ire_w5Ku"
+    );
+    const authDialog = document.querySelector("#auth-dialog");
+    const authOpen = document.querySelector("#auth-open");
+    const authFormArea = document.querySelector("#auth-form-area");
+    const authForm = document.querySelector("#auth-form");
+    const authMessage = document.querySelector("#auth-message");
+    const authSubmit = document.querySelector("#auth-submit");
+    const authTitle = document.querySelector("#auth-title");
+    const authSubtitle = document.querySelector("#auth-subtitle");
+    const authAccount = document.querySelector("#auth-account");
+    const authAccountEmail = document.querySelector("#auth-account-email");
+    let authMode = "signin";
+
+    function showAuthMessage(message, isError = false) {
+      authMessage.textContent = message;
+      authMessage.classList.toggle("error", isError);
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const signingUp = mode === "signup";
+      document.querySelector("#signin-tab").classList.toggle("active", !signingUp);
+      document.querySelector("#signup-tab").classList.toggle("active", signingUp);
+      document.querySelector("#signin-tab").setAttribute("aria-selected", String(!signingUp));
+      document.querySelector("#signup-tab").setAttribute("aria-selected", String(signingUp));
+      authTitle.textContent = signingUp ? "Join Herduo." : "Welcome back.";
+      authSubtitle.textContent = signingUp
+        ? "Create an account to make Herduo yours."
+        : "Sign in or create your Herduo account.";
+      authSubmit.textContent = signingUp ? "Create account" : "Sign in";
+      document.querySelector("#auth-password").autocomplete = signingUp ? "new-password" : "current-password";
+      showAuthMessage("");
+    }
+
+    function renderSession(session) {
+      const user = session?.user;
+      authOpen.textContent = user ? "Account" : "Sign in";
+      authFormArea.classList.toggle("auth-hidden", Boolean(user));
+      authAccount.classList.toggle("auth-hidden", !user);
+      authTitle.textContent = user ? "You’re in." : authMode === "signup" ? "Join Herduo." : "Welcome back.";
+      authSubtitle.textContent = user ? "Your Herduo account is signed in." : "Sign in or create your Herduo account.";
+      if (user) authAccountEmail.textContent = user.email || "Signed in";
+    }
+
+    document.querySelector("#signin-tab").addEventListener("click", () => setAuthMode("signin"));
+    document.querySelector("#signup-tab").addEventListener("click", () => setAuthMode("signup"));
+    authOpen.addEventListener("click", () => {
+      showAuthMessage("");
+      authDialog.showModal();
+    });
+    document.querySelector("#auth-close").addEventListener("click", () => authDialog.close());
+    authDialog.addEventListener("click", event => {
+      if (event.target === authDialog) authDialog.close();
+    });
+
+    authForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      authSubmit.disabled = true;
+      showAuthMessage(authMode === "signup" ? "Creating your account…" : "Signing you in…");
+
+      const email = document.querySelector("#auth-email").value.trim();
+      const password = document.querySelector("#auth-password").value;
+      const redirectTo = `${window.location.origin}${window.location.pathname}`;
+      let result;
+      try {
+        result = authMode === "signup"
+          ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo } })
+          : await supabase.auth.signInWithPassword({ email, password });
+      } catch (error) {
+        authSubmit.disabled = false;
+        showAuthMessage(error.message || "Could not reach the authentication service. Try again.", true);
+        return;
+      }
+      if (result.error) {
+        authSubmit.disabled = false;
+        showAuthMessage(result.error.message, true);
+        return;
+      }
+      authSubmit.disabled = false;
+
+      if (authMode === "signup" && !result.data.session) {
+        showAuthMessage("Account created. Check your email for the confirmation link, then come back to sign in.");
+        authForm.reset();
+        return;
+      }
+
+      renderSession(result.data.session);
+      showAuthMessage(authMode === "signup" ? "Account created and signed in." : "Signed in successfully.");
+      window.setTimeout(() => authDialog.close(), 900);
+    });
+
+    document.querySelector("#auth-signout").addEventListener("click", async () => {
+      let error;
+      try {
+        ({ error } = await supabase.auth.signOut());
+      } catch (caughtError) {
+        showAuthMessage(caughtError.message || "Could not reach the authentication service. Try again.", true);
+        return;
+      }
+      if (error) {
+        showAuthMessage(error.message, true);
+        return;
+      }
+      renderSession(null);
+      setAuthMode("signin");
+      showAuthMessage("You’ve signed out.");
+    });
+
+    supabase.auth.onAuthStateChange((_event, session) => renderSession(session));
+    try {
+      const { data: { session }, error } = await supabase.auth.getSession();
+      if (error) showAuthMessage(error.message, true);
+      renderSession(session);
+    } catch (error) {
+      showAuthMessage(error.message || "Could not check your sign-in status.", true);
+    }
+    }
+
+    initializeAuth();
   </script>
 </body>
 </html>
