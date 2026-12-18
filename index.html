@@ -618,7 +618,7 @@
       gap: 18px;
       margin-top: 44px;
     }
-    .tool-grid.signed-in { grid-template-columns: minmax(0, 1fr); }
+    .tools[hidden] { display: none; }
     .tool-card {
       min-height: 430px;
       border: 1px solid rgba(255,255,255,.12);
@@ -659,7 +659,6 @@
         radial-gradient(ellipse at 100% 0%, rgba(142,202,255,.2), transparent 48%),
         linear-gradient(145deg, #1d222c, #11141b 70%);
     }
-    .signup-card[hidden] { display: none; }
     .signup-card::after {
       content: "H";
       position: absolute;
@@ -1002,9 +1001,9 @@
     <section class="tools" id="passport">
       <div class="tools-inner">
         <div class="kicker">Make it yours</div>
-        <h2 id="tools-title">Come for the place.<em> Join Herduo.</em></h2>
-        <div class="tool-grid" id="tool-grid">
-          <article class="tool-card signup-card" id="signup-card">
+        <h2>Come for the place.<em> Join Herduo.</em></h2>
+        <div class="tool-grid">
+          <article class="tool-card signup-card">
             <div class="signup-copy">
               <span class="signup-kicker">Your next chapter</span>
               <h3>Find your place in Herduo.</h3>
@@ -1204,9 +1203,7 @@
     const authSubtitle = document.querySelector("#auth-subtitle");
     const authAccount = document.querySelector("#auth-account");
     const authAccountEmail = document.querySelector("#auth-account-email");
-    const signupCard = document.querySelector("#signup-card");
-    const toolGrid = document.querySelector("#tool-grid");
-    const toolsTitle = document.querySelector("#tools-title");
+    const toolsSection = document.querySelector("#passport");
     let authMode = "signin";
 
     function showAuthMessage(message, isError = false) {
@@ -1254,12 +1251,7 @@
 
     function renderSession(session) {
       const user = session?.user;
-      signupCard.hidden = Boolean(user);
-      toolGrid.classList.toggle("signed-in", Boolean(user));
-      const titlePrefix = document.createTextNode(user ? "Your next chapter." : "Come for the place.");
-      const titleEmphasis = document.createElement("em");
-      titleEmphasis.textContent = user ? " Starts here." : " Join Herduo.";
-      toolsTitle.replaceChildren(titlePrefix, titleEmphasis);
+      toolsSection.hidden = Boolean(user);
       authOpen.textContent = user ? "Account" : "Sign in";
       authFormArea.classList.toggle("auth-hidden", Boolean(user));
       authAccount.classList.toggle("auth-hidden", !user);
