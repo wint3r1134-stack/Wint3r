@@ -654,7 +654,7 @@
     .tools h2 { color: white; }
     .tool-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
       margin-top: 44px;
     }
@@ -666,26 +666,6 @@
       background: #151820;
       padding: 32px;
     }
-    .tool-card label {
-      display: block;
-      color: #aeb1b8;
-      font-size: 11px;
-      font-weight: 850;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      margin-bottom: 9px;
-    }
-    .tool-card input, .tool-card select {
-      width: 100%;
-      height: 58px;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 12px;
-      background: #0d1016;
-      color: white;
-      padding: 0 16px;
-      outline: none;
-    }
-    .tool-card input:focus, .tool-card select:focus { border-color: var(--acid); }
     .signup-card {
       display: flex;
       flex-direction: column;
@@ -825,32 +805,6 @@
       letter-spacing: .04em;
     }
 
-    .convert-grid { display: grid; grid-template-columns: 1fr 52px 1fr; align-items: end; gap: 10px; }
-    .swap {
-      width: 52px;
-      height: 58px;
-      border: 1px solid rgba(255,255,255,.14);
-      border-radius: 12px;
-      background: #0d1016;
-      color: white;
-      cursor: pointer;
-      font-size: 20px;
-    }
-    .result {
-      height: 210px;
-      margin-top: 22px;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: #f1eee4;
-      color: var(--ink);
-      text-align: center;
-    }
-    .result small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
-    .result strong { margin-top: 8px; font-size: clamp(38px, 5vw, 64px); letter-spacing: -0.06em; }
-
     .share {
       max-width: 1440px;
       margin: 0 auto;
@@ -893,7 +847,6 @@
       .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
       .region-layout { grid-template-columns: 1fr; }
       .region-panel { border-right: 0; border-bottom: 1px solid var(--line); }
-      .tool-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 620px) {
       .nav { height: 68px; }
@@ -927,11 +880,8 @@
         font-size: 0;
       }
       .map-city:not(.active):not(.capital)::before { width: 8px; height: 8px; top: 50%; }
-      .convert-grid { grid-template-columns: 1fr; }
-      .convert-grid .swap { width: 100%; height: 44px; }
       .tool-card { padding: 20px; min-height: 0; }
       .signup-card { min-height: 360px; }
-      .result { min-height: 200px; height: auto; }
       .share-actions { flex-direction: column; }
       .share-actions button { width: 100%; }
       footer { text-align: center; justify-content: center; }
@@ -1073,28 +1023,6 @@
             <span class="signup-footnote">Free to join · Takes less than a minute</span>
           </article>
 
-          <article class="tool-card">
-            <div class="convert-grid">
-              <div>
-                <label for="amount">Amount</label>
-                <input id="amount" type="number" min="0" value="100" />
-              </div>
-              <button class="swap" id="swap" aria-label="Swap currencies">⇄</button>
-              <div>
-                <label for="currency">Convert to</label>
-                <select id="currency">
-                  <option value="USD">USD</option>
-                  <option value="EUR">EUR</option>
-                  <option value="JPY">JPY</option>
-                  <option value="GBP">GBP</option>
-                </select>
-              </div>
-            </div>
-            <div class="result">
-              <small id="conversion-label">100 HCO equals</small>
-              <strong id="conversion-result">$100.00</strong>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -1179,26 +1107,6 @@
     document.querySelector("#map-panel").addEventListener("click", event => {
       const city = event.target.closest(".map-city");
       if (city) selectCity(city.dataset.city);
-    });
-
-    // 1 HCO is presented as an illustrative 1:1 conversion unit for the launch experience.
-    const rates = { USD: 1, EUR: 0.92, JPY: 156, GBP: 0.79 };
-    let reversed = false;
-    function convert() {
-      const amount = Math.max(0, Number(document.querySelector("#amount").value) || 0);
-      const currency = document.querySelector("#currency").value;
-      const result = reversed ? amount / rates[currency] : amount * rates[currency];
-      const labelAmount = `${amount.toLocaleString()} ${reversed ? currency : "HCO"}`;
-      document.querySelector("#conversion-label").textContent = `${labelAmount} equals`;
-      document.querySelector("#conversion-result").textContent =
-        `${reversed ? "HCO " : ""}${result.toLocaleString(undefined, { maximumFractionDigits: 2, minimumFractionDigits: reversed ? 2 : 0 })}${reversed ? "" : " " + currency}`;
-    }
-    document.querySelector("#amount").addEventListener("input", convert);
-    document.querySelector("#currency").addEventListener("change", convert);
-    document.querySelector("#swap").addEventListener("click", () => {
-      reversed = !reversed;
-      document.querySelector("#swap").textContent = reversed ? "⇆" : "⇄";
-      convert();
     });
 
     document.querySelector("#copy-button").addEventListener("click", async () => {
